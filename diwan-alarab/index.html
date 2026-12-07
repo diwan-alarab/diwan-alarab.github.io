@@ -114,11 +114,11 @@ h1{font-family:"Reem Kufi",Amiri,serif;font-weight:700;font-size:1.9rem;color:va
 .v.sel{background:var(--hl);border-radius:8px}
 .v.sel .no{background:var(--acc);color:var(--bg)}
 .v.cur{background:rgba(196,140,60,.08);border-radius:8px}
-#cardbar{position:fixed;inset:auto 0 0 0;display:none;justify-content:center;gap:8px;padding:10px;background:var(--card);border-top:2px solid var(--acc);z-index:8;font-size:.9rem;align-items:center}
+#cardbar{position:fixed;inset:auto 0 0 0;display:none;justify-content:center;gap:8px;padding:10px;background:var(--card);border-top:2px solid var(--acc);z-index:160;font-size:.9rem;align-items:center}
 #cardbar.on{display:flex}
 #cardbar button,#cardv button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 12px;cursor:pointer}
 #cardbar button.pri,#cardv button.pri{background:var(--acc);color:var(--bg);border-color:var(--acc)}
-#cardv{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
+#cardv{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:170;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
 #cardv.on{display:flex}
 #cardv img{max-width:100%;max-height:78vh;border-radius:6px;box-shadow:0 4px 30px #0008}
 #cardv .hint{color:#eee;font-size:.8rem;text-align:center}
@@ -134,6 +134,27 @@ body.cb #pclose,body.cb #top{bottom:70px}
 .bar.min .seg,.bar.min .flt,.bar.min .chips,.bar.min #q{display:none}
 .bar.min{padding-top:4px;padding-bottom:4px}
 #barT{font:inherit;font-size:.8rem;border:1px solid var(--acc);background:var(--acc);color:var(--bg);border-radius:8px;padding:2px 10px;cursor:pointer;margin-inline-start:6px}
+#mine{display:none}
+#mine.show{display:block;position:fixed;inset:0;z-index:150;overflow:auto;background:var(--bg);color:var(--ink);padding:0 12px 120px}
+#mine .mw{max-width:820px;margin:auto}
+#mine .mh{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -12px 12px;padding:10px 12px;display:flex;align-items:center;gap:8px;z-index:2}
+#mine .mh b{font-family:Amiri,serif;font-size:1.25rem;color:var(--acc);flex:1}
+#mine label{display:block;font-size:.85rem;color:var(--mute);margin:10px 0 4px}
+#mine textarea,#mine input[type=text]{width:100%;font:inherit;font-family:Amiri,serif;font-size:1.05rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px 10px}
+#mine textarea{min-height:190px;line-height:1.9}
+#mine #mG{min-height:90px;font-family:"Noto Naskh Arabic",serif;font-size:.95rem}
+#mine .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#mine .hint{font-size:.78rem;color:var(--mute);line-height:1.7}
+#mine button{font:inherit;font-size:.9rem;border:1px solid var(--acc);background:var(--card);color:var(--acc);border-radius:9px;padding:5px 12px;cursor:pointer}
+#mine button.pri{background:var(--acc);color:var(--bg)}
+#mine .acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#mine .msg{font-size:.85rem;color:var(--acc);margin:6px 0}
+#mine .saved{border-top:1px solid var(--line);margin-top:16px;padding-top:8px}
+#mine .saved div{display:flex;align-items:center;gap:8px;padding:4px 0;font-family:Amiri,serif}
+#mine .saved span{flex:1;cursor:pointer}
+#mine .saved button{font-size:.75rem;padding:1px 8px}
+#mine .poem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+#mineB{font:inherit;font-size:.8rem;border:1px solid var(--acc);background:var(--card);color:var(--acc);border-radius:8px;padding:2px 10px;cursor:pointer;margin-inline-start:6px}
 #print{display:none}
 #print.show{display:block;position:fixed;inset:0;z-index:200;overflow:auto;background:#e8e4dc;color:#000;padding:0 8px 40px}
 #ptb{position:sticky;top:0;background:#f3efe6;border-bottom:1px solid #ccc;margin:0 -8px 12px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem;z-index:2}
@@ -188,11 +209,19 @@ body.cb #pclose,body.cb #top{bottom:70px}
 <div class="flt"><select id="fP"></select><select id="fQ"></select></div>
 <div class="chips" id="chips"></div>
 <input id="q" placeholder="ابحث في المطالع أو الشعراء…" autocomplete="off">
-<div class="stat"><span id="stat"></span><span><button id="pAll" title="طباعة القائمة المعروضة أو حفظها PDF">طباعة المعروض</button><button id="barT">▴ تصغير</button></span></div>
+<div class="stat"><span id="stat"></span><span><button id="pAll" title="طباعة القائمة المعروضة أو حفظها PDF">طباعة المعروض</button><button id="mineB" title="الصق قصيدة من خارج الموقع فتُنسَّق وتُطبع بتنسيقه">اطبع قصيدة من عندك</button><button id="barT">▴ تصغير</button></span></div>
 </div>
 <main id="list"></main>
 <div class="note" id="note"></div>
 <div id="sheet"><button class="x" onclick="closeSheet()">×</button><div class="w" id="sw"></div><div class="t" id="st"></div><div class="s" id="ss"></div></div>
+<div id="mine"><div class="mw"><div class="mh"><b>اطبع قصيدة من عندك</b><button onclick="closeMine()">إغلاق</button></div>
+<div class="hint">الصق القصيدة كما هي: بين الشطرين مسافة طويلة أو نجوم أو نقاط أو «...»، أو كل شطر في سطر. ويُحذف ما قبل البيت من أرقام. وتُحفظ قصائدك في جهازك وحده، ولا تظهر في قائمة الموقع.</div>
+<label>القصيدة</label><textarea id="mT" placeholder="سَلامٌ عَلَيْكُمْ لا وَفاءٌ ولا عَهْدُ ... أَما لَكُمُ مِنْ هَجْرِ أَحْبابِكُمْ بُدُّ"></textarea>
+<div class="two"><div><label>الشاعر</label><input type="text" id="mP" placeholder="البحتري"></div><div><label>المصدر (اختياري)</label><input type="text" id="mS" placeholder="ديوان البحتري، ت. الصيرفي"></div></div>
+<label>العنوان (اختياري؛ الأصل أن يكون المطلع)</label><input type="text" id="mN">
+<label>الشرح (اختياري): كل حاشية في سطر يبدأ برقم البيت</label><textarea id="mG" placeholder="٣: الأدماء: الظبية البيضاء.&#10;٧: …"></textarea>
+<div class="acts"><button class="pri" onclick="minePreview()">عرض الأبيات</button><button onclick="minePrint(false)">طباعة</button><button onclick="minePrint(true)">طباعة مع الشرح</button><button onclick="mineSave()">حفظ في جهازي</button><button onclick="mineClear()">تفريغ</button></div>
+<div class="msg" id="mM"></div><div id="mV"></div><div class="saved" id="mL"></div></div></div>
 <div id="print"></div>
 <div id="cardbar"><span id="cbn"></span><button class="pri" id="cbGo">صورة الأبيات</button><button id="cbX">إلغاء</button></div>
 <div id="cardv"><img id="cardimg" alt="بطاقة"><div class="hint">اضغط على الصورة مطولًا لحفظها أو مشاركتها، أو استعمل الأزرار.</div><div><button class="pri" id="cvShare">مشاركة</button> <button id="cvDl">تنزيل</button> <button id="cvX">إغلاق</button></div></div>
@@ -260,7 +289,7 @@ async function loadBook(bk){
  if(TX[bk])return TX[bk];
  const r=await fetch('tx-'+bk+'.json');TX[bk]=await r.json();return TX[bk];
 }
-async function poemOf(d){const B=await loadBook(d.bk);return B[d.tk||String(d.n)]}
+async function poemOf(d){if(d.cust)return d.P;const B=await loadBook(d.bk);return B[d.tk||String(d.n)]}
 function hemi(text,vi,hi,G){
  const ws=text.split(' ');
  return ws.map((w,wi)=>{const g=G[vi+'.'+hi+'.'+wi];return g!=null?`<span class="gw" data-g="${g}">${esc(w)}</span>`:esc(w)}).join(' ');
@@ -317,7 +346,7 @@ function updSel(){document.querySelectorAll('.v.sel').forEach(e=>e.classList.rem
 function toggleSel(id,vi){if(SEL.id!==id){SEL={id,vs:new Set()}}SEL.vs.has(vi)?SEL.vs.delete(vi):SEL.vs.add(vi);if(!SEL.vs.size)SEL.id=null;updSel()}
 document.getElementById('cbX').onclick=()=>{SEL={id:null,vs:new Set()};updSel()};
 let CARD=null;
-async function makeCard(){const d=DATA[SEL.id];const P=await poemOf(d);const vs=[...SEL.vs].sort((a,b)=>a-b);
+async function makeCard(){const d=SEL.id===-1?MINE:DATA[SEL.id];const P=await poemOf(d);const vs=[...SEL.vs].sort((a,b)=>a-b);
  try{await Promise.all([document.fonts.load('48px Amiri'),document.fonts.load('bold 48px Amiri'),document.fonts.load('bold 40px "Reem Kufi"')])}catch(e){}
  const W=1080,PAD=90,c=document.createElement('canvas'),x=c.getContext('2d');
  let F=50;const inner=W-2*PAD-40;
@@ -339,7 +368,7 @@ async function makeCard(){const d=DATA[SEL.id];const P=await poemOf(d);const vs=
   y+=LH;if(k<vs.length-1){x.fillStyle=AC;x.textAlign='center';x.font=`${F*.5}px Amiri`;x.fillText('✦',W/2,y-LH*.35);x.fillStyle=INK;y+=gap-LH*.2}});
  y+=20;x.strokeStyle=AC;x.lineWidth=1.5;x.beginPath();x.moveTo(W/2-160,y);x.lineTo(W/2+160,y);x.stroke();
  x.textAlign='center';x.fillStyle=AC;x.font='bold 46px Amiri';x.fillText(d.p,W/2,y+62);
- x.fillStyle=MU;x.font='32px Amiri';x.fillText((SHORT[d.b]||d.b)+'، رقم '+ar(d.n)+' — '+(vs.length==1?'البيت '+ar(vs[0]+1):'الأبيات '+ar(vs[0]+1)+'–'+ar(vs[vs.length-1]+1)),W/2,y+112);
+ x.fillStyle=MU;x.font='32px Amiri';x.fillText((d.cust?(d.b?d.b+' — ':''):(SHORT[d.b]||d.b)+'، رقم '+ar(d.n)+' — ')+(vs.length==1?'البيت '+ar(vs[0]+1):'الأبيات '+ar(vs[0]+1)+'–'+ar(vs[vs.length-1]+1)),W/2,y+112);
  x.fillStyle=AC;x.font='bold 34px "Reem Kufi",Amiri';x.fillText('ديوان العرب',W/2,H-62);
  return new Promise(r=>c.toBlob(b=>r(b),'image/png'))}
 document.getElementById('cbGo').onclick=async()=>{const b=await makeCard();CARD=b;const img=document.getElementById('cardimg');if(img.src)URL.revokeObjectURL(img.src);img.src=URL.createObjectURL(b);
@@ -403,13 +432,13 @@ async function printPoems(ids,withG){
  const meas=pel('div','prt');meas.id='pmeas';document.body.appendChild(meas);
  try{if(document.fonts){await document.fonts.load('14pt Amiri');await document.fonts.load('10pt "Noto Naskh Arabic"');await document.fonts.ready}}catch(e){}
  const pages=[];
- for(const id of ids){const d=DATA[id];const hs=d.m.split(' ... ');
+ for(const id of ids){const d=typeof id==='object'?id:DATA[id];const hs=d.m.split(' ... ');
   let src=esc((SRC[d.bk]||{}).s||d.b);
   let pg,vbox,fn,nv;
   const newPage=first=>{pg=pel('div','pg');
-   if(first){pg.insertAdjacentHTML('beforeend','<svg class="emb" viewBox="0 0 100 100"><g fill="none" stroke="#7b3f1d" stroke-width="7"><rect x="21" y="21" width="58" height="58"/><rect x="21" y="21" width="58" height="58" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="9" fill="#7b3f1d"/></svg>');pg.appendChild(pel('h2','',esc(hs[0])));pg.appendChild(pel('div','pm',`<b>${esc(d.p)}</b> — ${esc(SHORT[d.b]||d.b)}، ${d.r?esc(d.r):'رقم '+ar(d.n)} — ${ar(d.c)} بيتًا`));pg.appendChild(pel('div','orn','✦'))}
+   if(first){pg.insertAdjacentHTML('beforeend','<svg class="emb" viewBox="0 0 100 100"><g fill="none" stroke="#7b3f1d" stroke-width="7"><rect x="21" y="21" width="58" height="58"/><rect x="21" y="21" width="58" height="58" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="9" fill="#7b3f1d"/></svg>');pg.appendChild(pel('h2','',esc(hs[0])));pg.appendChild(pel('div','pm',d.cust?[d.p?`<b>${esc(d.p)}</b>`:'',d.b?esc(d.b):'',ar(d.c)+' بيتًا'].filter(Boolean).join(' — '):`<b>${esc(d.p)}</b> — ${esc(SHORT[d.b]||d.b)}، ${d.r?esc(d.r):'رقم '+ar(d.n)} — ${ar(d.c)} بيتًا`));pg.appendChild(pel('div','orn','✦'))}
    else pg.appendChild(pel('div','ct',`تابع: ${esc(hs[0])} — ${esc(d.p)}`));
-   vbox=pel('div','vb');pg.appendChild(vbox);fn=pel('div','fn');fn.style.display='none';fn.appendChild(pel('div','src','— '+src));pg.appendChild(fn);nv=0;meas.appendChild(pg)};
+   vbox=pel('div','vb');pg.appendChild(vbox);fn=pel('div','fn');fn.style.display='none';fn.appendChild(pel('div','src',src?'— '+src:''));pg.appendChild(fn);nv=0;meas.appendChild(pg)};
   const LIM=meas.ownerDocument?null:null;
   newPage(true);
   const lim=()=>pg.clientHeight+1;
@@ -451,6 +480,47 @@ function dlPrint(){
   return d.save({filename:'qasaid-print.html',data:doc}).then(()=>{if(msg)msg.textContent='حُفظ الملف. افتحه في المتصفح ثم اطبعه أو احفظه PDF.'}).catch(e=>{if(msg)msg.textContent=e&&e.code==='declined'?'أُلغي التنزيل.':e&&e.code==='host_unavailable'?'هذا التطبيق لا يحفظ الملفات؛ افتح الصفحة في متصفح أو حاسوب.':'تعذّر التنزيل هنا ('+(e&&e.code||'')+').'})
  }).catch(fb);
 }
+// ---- قصيدة من عندك
+let MINE=null;
+const CNT=(n,w1,w2,w3,w11)=>n==1?w1:n==2?w2:ar(n)+' '+(n>2&&n<11?w3:w11);
+const AD=s=>s.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
+function mineParse(raw){
+ const SEP=/\s*(?:\t+|\*{1,5}|…+|\.{3,}|·{2,}|۞|✦|❁|٭+|\s\|\s|\s[-–—]{2,}\s|\s{3,})\s*/;
+ let L=raw.replace(/\r/g,'').split('\n').map(l=>l.replace(/[\u200f\u200e]/g,'').trim()).filter(l=>l&&!/^[\s*….·٭✦۞❁\-–—_=|]+$/.test(l));
+ L=L.map(l=>l.replace(/^[\(\[]?[0-9٠-٩۰-۹]{1,3}[\)\]]?\s*[-–.:)،]?\s+/,''));
+ const V=[];let pend=null;
+ for(const l of L){const p=l.split(SEP).filter(Boolean);
+  if(p.length>=2){if(pend){V.push([pend,'']);pend=null}V.push([p[0],p.slice(1).join(' ')])}
+  else if(pend){V.push([pend,l]);pend=null}else pend=l}
+ if(pend)V.push([pend,'']);
+ return V.map(v=>v.map(h=>h.replace(/\s+/g,' ').trim()));
+}
+function mineBuild(){
+ const v=mineParse(document.getElementById('mT').value);if(!v.length)return null;
+ const p=document.getElementById('mP').value.trim(),s=document.getElementById('mS').value.trim(),nm=document.getElementById('mN').value.trim();
+ const nt=[];document.getElementById('mG').value.split('\n').forEach(l=>{const m=AD(l.trim()).match(/^[\(\[]?(\d{1,3})[\)\]]?\s*[-–:.،)]?\s*(.+)$/);if(m&&+m[1]>=1&&+m[1]<=v.length)nt.push([+m[1]-1,m[2].trim()])});
+ const P={v,g:[],nt,gs:s};
+ return {cust:1,P,p,b:s,c:v.length,n:0,t:1,bk:'',m:(nm||v[0][0])+' ... '+(nm?'':v[0][1]),id:-1,raw:document.getElementById('mT').value,graw:document.getElementById('mG').value,nm};
+}
+function minePreview(){const d=mineBuild();const M=document.getElementById('mM'),box=document.getElementById('mV');
+ if(!d){M.textContent='الصق القصيدة أولًا.';box.innerHTML='';return null}
+ MINE=d;SEL={id:null,vs:new Set()};updSel();
+ const one=d.P.v.filter(v=>!v[1]).length;
+ M.textContent=`فُصلت إلى ${CNT(d.c,'بيت واحد','بيتين','أبيات','بيتًا')}`+(one?`، منها ${ar(one)} بشطر واحد؛ فإن كان ذلك خطأً فضع بين الشطرين مسافة طويلة أو «...»`:'')+(d.P.nt.length?`، و${CNT(d.P.nt.length,'حاشية واحدة','حاشيتين','حواشٍ','حاشية')}`:'')+'. المس رقم البيت لتصنع منه صورة.';
+ box.innerHTML='<div class="poem" data-pid="-1">'+d.P.v.map((v,vi)=>`<div class="v" data-vi="${vi}"><span class="no">${ar(vi+1)}</span><span class="h1">${esc(v[0])}</span><span class="h2">${esc(v[1]||'')}</span></div>`).join('')+'</div>';
+ return d}
+function minePrint(g){const d=minePreview();if(d)printPoems([d],g)}
+function mineLoadList(){try{return JSON.parse(localStorage.getItem('mine')||'[]')}catch(e){return []}}
+function mineList(){const L=mineLoadList(),el=document.getElementById('mL');
+ el.innerHTML=L.length?'<div class="hint">قصائدك المحفوظة في هذا الجهاز:</div>'+L.map((x,i)=>`<div><span onclick="mineOpen(${i})">${esc(x.nm||((mineParse(x.raw)[0]||[''])[0]))}${x.p?' — '+esc(x.p):''}</span><button onclick="mineDel(${i})">حذف</button></div>`).join(''):''}
+function mineSave(){const d=mineBuild(),M=document.getElementById('mM');if(!d){M.textContent='لا شيء يُحفظ.';return}
+ const L=mineLoadList();const rec={raw:d.raw,graw:d.graw,p:d.p,s:d.b,nm:d.nm};const k=L.findIndex(x=>x.raw===rec.raw);if(k>=0)L[k]=rec;else L.unshift(rec);
+ try{localStorage.setItem('mine',JSON.stringify(L));M.textContent='حُفظت في هذا الجهاز.'}catch(e){M.textContent='تعذّر الحفظ في هذا المتصفح.'}mineList()}
+function mineOpen(i){const x=mineLoadList()[i];if(!x)return;document.getElementById('mT').value=x.raw;document.getElementById('mG').value=x.graw||'';document.getElementById('mP').value=x.p||'';document.getElementById('mS').value=x.s||'';document.getElementById('mN').value=x.nm||'';minePreview();scrollTo(0,0);document.getElementById('mine').scrollTop=0}
+function mineDel(i){const L=mineLoadList();L.splice(i,1);try{localStorage.setItem('mine',JSON.stringify(L))}catch(e){}mineList()}
+function mineClear(){['mT','mG','mP','mS','mN'].forEach(k=>document.getElementById(k).value='');document.getElementById('mV').innerHTML='';document.getElementById('mM').textContent='';MINE=null}
+function closeMine(){document.getElementById('mine').classList.remove('show');if(SEL.id===-1){SEL={id:null,vs:new Set()};updSel()}}
+document.getElementById('mineB').onclick=()=>{document.getElementById('mine').classList.add('show');mineList()};
 let VIS=[];
 document.getElementById('pAll').onclick=()=>{
  const ids=VIS.filter(id=>DATA[id].t);
