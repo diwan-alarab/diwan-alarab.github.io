@@ -155,6 +155,21 @@ body.cb #pclose,body.cb #top{bottom:70px}
 #mine .saved button{font-size:.75rem;padding:1px 8px}
 #mine .poem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
 .chip.mine{border-color:var(--acc);color:var(--acc);background:var(--card);font-weight:600}
+#tour{position:fixed;inset:0;z-index:400;display:none}
+#tour.on{display:block}
+#tour .bk{position:absolute;inset:0}
+#tHole{position:absolute;border-radius:12px;box-shadow:0 0 0 9999px rgba(20,12,4,.62);outline:2px solid var(--acc);transition:all .28s;pointer-events:none}
+#tBub{position:absolute;width:min(340px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--acc);border-radius:14px;padding:12px 14px 10px;box-shadow:0 8px 28px rgba(0,0,0,.35);transition:top .28s,left .28s}
+#tBub h4{margin:0 0 4px;font-family:Amiri,serif;font-size:1.15rem;color:var(--acc)}
+#tBub p{margin:0;font-size:.9rem;line-height:1.75}
+#tBub .tn{display:flex;align-items:center;gap:6px;margin-top:10px}
+#tBub .tn span{flex:1;font-size:.75rem;color:var(--mute)}
+#tBub button{font:inherit;font-size:.85rem;border:1px solid var(--acc);background:var(--card);color:var(--acc);border-radius:8px;padding:3px 10px;cursor:pointer}
+#tBub button.pri{background:var(--acc);color:var(--bg)}
+#tAsk{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:350;background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:10px 14px;box-shadow:0 6px 22px rgba(0,0,0,.25);display:none;align-items:center;gap:8px;font-size:.9rem;width:max-content;max-width:calc(100vw - 24px)}
+#tAsk.on{display:flex}
+#tAsk button{font:inherit;font-size:.85rem;border:1px solid var(--acc);background:var(--card);color:var(--acc);border-radius:8px;padding:3px 10px;cursor:pointer}
+#tAsk button.pri{background:var(--acc);color:var(--bg)}
 #print{display:none}
 #print.show{display:block;position:fixed;inset:0;z-index:200;overflow:auto;background:#e8e4dc;color:#000;padding:0 8px 40px}
 #ptb{position:sticky;top:0;background:#f3efe6;border-bottom:1px solid #ccc;margin:0 -8px 12px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem;z-index:2}
@@ -186,6 +201,7 @@ body.cb #pclose,body.cb #top{bottom:70px}
 .prt .fn .src{color:#7a6f5c;font-size:9pt}
 .prt .pf{position:absolute;left:18mm;right:18mm;bottom:12.6mm;display:flex;justify-content:space-between;align-items:center;font-size:9pt;color:#7b3f1d}
 .prt .pf .bn{font-family:'Reem Kufi',Amiri,serif;font-weight:700;font-size:10pt}
+.prt.wb .pg{background:#fff}
 @media print{
  @page{size:A4;margin:0}
  body{background:#fff;color:#000}
@@ -200,7 +216,7 @@ body.cb #pclose,body.cb #top{bottom:70px}
 </head>
 <body>
 <header>
-<div class="tools"><button id="thB" title="المظهر">المظهر</button><button id="fsM" title="تصغير الخط">أ−</button><button id="fsP" title="تكبير الخط">أ+</button></div>
+<div class="tools"><button id="tourB" title="جولة تعريفية بميزات الموقع">؟ جولة</button><button id="thB" title="المظهر">المظهر</button><button id="fsM" title="تصغير الخط">أ−</button><button id="fsP" title="تكبير الخط">أ+</button></div>
 <div class="brand"><svg class="emb" viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="14" fill="none" stroke="currentColor" stroke-width="5"/><rect x="13" y="13" width="74" height="74" rx="9" fill="none" stroke="currentColor" stroke-width="1.6"/><g fill="none" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round"><rect x="29" y="29" width="42" height="42"/><rect x="29" y="29" width="42" height="42" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="7" fill="currentColor"/></svg><div><h1>ديوان العرب</h1><div class="tag">مختارات الشعر الجاهلي من أمهات الكتب</div></div></div>
 <div class="sub" id="sub"></div>
 </header>
@@ -222,6 +238,8 @@ body.cb #pclose,body.cb #top{bottom:70px}
 <label>الشرح (اختياري): كل حاشية في سطر يبدأ برقم البيت</label><textarea id="mG" placeholder="٣: الأدماء: الظبية البيضاء.&#10;٧: …"></textarea>
 <div class="acts"><button class="pri" onclick="minePreview()">عرض الأبيات</button><button onclick="minePrint(false)">طباعة</button><button onclick="minePrint(true)">طباعة مع الشرح</button><button onclick="mineSave()">حفظ في جهازي</button><button onclick="mineClear()">تفريغ</button></div>
 <div class="msg" id="mM"></div><div id="mV"></div><div class="saved" id="mL"></div></div></div>
+<div id="tour"><div class="bk"></div><div id="tHole"></div><div id="tBub"><h4 id="tH"></h4><p id="tP"></p><div class="tn"><span id="tC"></span><button id="tPrev">السابق</button><button class="pri" id="tNext">التالي</button><button id="tEnd">إنهاء</button></div></div></div>
+<div id="tAsk"><span>جديد هنا؟ جولة سريعة تعرّفك بالموقع</span><button class="pri" id="tAskY">ابدأ</button><button id="tAskN">لا، شكرًا</button></div>
 <div id="print"></div>
 <div id="cardbar"><span id="cbn"></span><button class="pri" id="cbGo">صورة الأبيات</button><button id="cbX">إلغاء</button></div>
 <div id="cardv"><img id="cardimg" alt="بطاقة"><div class="hint">اضغط على الصورة مطولًا لحفظها أو مشاركتها، أو استعمل الأزرار.</div><div><button class="pri" id="cvShare">مشاركة</button> <button id="cvDl">تنزيل</button> <button id="cvX">إغلاق</button></div></div>
@@ -424,7 +442,7 @@ async function showCmp(btn){const [id,ai]=btn.dataset.cmp.split(':').map(Number)
  box.querySelectorAll('.ph [data-cmp]').forEach(b=>b.classList.add('on'));
 }
 // ---- print
-const PCSS=".prt .pg{width:210mm;height:297mm;box-sizing:border-box;padding:21mm 18mm 23mm;position:relative;background:#fbf6ea;color:#2b2418;display:flex;flex-direction:column;font-family:Amiri,serif;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}\n.prt .pg::before{content:'';position:absolute;inset:8mm;border:1.4mm solid #7b3f1d;pointer-events:none}\n.prt .pg::after{content:'';position:absolute;inset:10.6mm;border:.3mm solid #7b3f1d;pointer-events:none}\n.prt .pg .emb{display:block;width:13mm;height:13mm;margin:0 auto 2mm}\n.prt .pg h2{font-size:19pt;margin:0 0 .5mm;text-align:center;font-weight:700;line-height:1.55;color:#7b3f1d}\n.prt .pg .pm{text-align:center;font-size:10.5pt;color:#7a6f5c;margin-bottom:1mm}\n.prt .pg .pm b{color:#7b3f1d;font-size:12pt}\n.prt .orn{display:flex;align-items:center;justify-content:center;gap:3mm;color:#7b3f1d;font-size:9pt;margin:1.5mm 0 4mm}\n.prt .orn::before,.prt .orn::after{content:'';width:32mm;border-top:.3mm solid #7b3f1d}\n.prt .pg .ct{display:flex;align-items:center;justify-content:center;gap:3mm;font-size:10pt;color:#7b3f1d;margin-bottom:4mm}\n.prt .pg .ct::before,.prt .pg .ct::after{content:'';width:20mm;border-top:.25mm solid #7b3f1d}\n.prt .pv{display:flex;justify-content:center;align-items:baseline;font-size:14.5pt;line-height:2.1}\n.prt .pv .no{width:8mm;flex:none;font-size:8.5pt;color:#7b3f1d;text-align:center}\n.prt .pv .h{width:74mm;flex:none;text-align:justify;text-align-last:justify}\n.prt .pv .sp{width:8mm;flex:none}\n.prt .pv .sep{width:8mm;flex:none}\n.prt .pv sup{font-size:7pt;color:#7b3f1d;margin-right:1mm}\n.prt .nt{text-align:center;font-size:10pt;color:#7a6f5c}\n.prt .fn{margin-top:auto;border-top:.3mm solid #b8987a;padding-top:2.2mm;font-size:10pt;line-height:1.75;font-family:'Noto Naskh Arabic',Amiri,serif;color:#3a3226}\n.prt .fn>div{margin-bottom:.8mm}\n.prt .fn b{font-family:Amiri,serif;font-size:11pt;color:#7b3f1d}\n.prt .fn .src{color:#7a6f5c;font-size:9pt}\n.prt .pf{position:absolute;left:18mm;right:18mm;bottom:12.6mm;display:flex;justify-content:space-between;align-items:center;font-size:9pt;color:#7b3f1d}\n.prt .pf .bn{font-family:'Reem Kufi',Amiri,serif;font-weight:700;font-size:10pt}\n";
+const PCSS=".prt .pg{width:210mm;height:297mm;box-sizing:border-box;padding:21mm 18mm 23mm;position:relative;background:#fbf6ea;color:#2b2418;display:flex;flex-direction:column;font-family:Amiri,serif;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}\n.prt .pg::before{content:'';position:absolute;inset:8mm;border:1.4mm solid #7b3f1d;pointer-events:none}\n.prt .pg::after{content:'';position:absolute;inset:10.6mm;border:.3mm solid #7b3f1d;pointer-events:none}\n.prt .pg .emb{display:block;width:13mm;height:13mm;margin:0 auto 2mm}\n.prt .pg h2{font-size:19pt;margin:0 0 .5mm;text-align:center;font-weight:700;line-height:1.55;color:#7b3f1d}\n.prt .pg .pm{text-align:center;font-size:10.5pt;color:#7a6f5c;margin-bottom:1mm}\n.prt .pg .pm b{color:#7b3f1d;font-size:12pt}\n.prt .orn{display:flex;align-items:center;justify-content:center;gap:3mm;color:#7b3f1d;font-size:9pt;margin:1.5mm 0 4mm}\n.prt .orn::before,.prt .orn::after{content:'';width:32mm;border-top:.3mm solid #7b3f1d}\n.prt .pg .ct{display:flex;align-items:center;justify-content:center;gap:3mm;font-size:10pt;color:#7b3f1d;margin-bottom:4mm}\n.prt .pg .ct::before,.prt .pg .ct::after{content:'';width:20mm;border-top:.25mm solid #7b3f1d}\n.prt .pv{display:flex;justify-content:center;align-items:baseline;font-size:14.5pt;line-height:2.1}\n.prt .pv .no{width:8mm;flex:none;font-size:8.5pt;color:#7b3f1d;text-align:center}\n.prt .pv .h{width:74mm;flex:none;text-align:justify;text-align-last:justify}\n.prt .pv .sp{width:8mm;flex:none}\n.prt .pv .sep{width:8mm;flex:none}\n.prt .pv sup{font-size:7pt;color:#7b3f1d;margin-right:1mm}\n.prt .nt{text-align:center;font-size:10pt;color:#7a6f5c}\n.prt .fn{margin-top:auto;border-top:.3mm solid #b8987a;padding-top:2.2mm;font-size:10pt;line-height:1.75;font-family:'Noto Naskh Arabic',Amiri,serif;color:#3a3226}\n.prt .fn>div{margin-bottom:.8mm}\n.prt .fn b{font-family:Amiri,serif;font-size:11pt;color:#7b3f1d}\n.prt .fn .src{color:#7a6f5c;font-size:9pt}\n.prt .pf{position:absolute;left:18mm;right:18mm;bottom:12.6mm;display:flex;justify-content:space-between;align-items:center;font-size:9pt;color:#7b3f1d}\n.prt .pf .bn{font-family:'Reem Kufi',Amiri,serif;font-weight:700;font-size:10pt}\n.prt.wb .pg{background:#fff}\n";
 let PLAST=null;
 function pel(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 async function printPoems(ids,withG){
@@ -467,13 +485,15 @@ window.addEventListener('resize',fitZoom);
 function showPrint(html,ids,withG){
  PLAST={html,ids,withG};
  const el=document.getElementById('print');
- el.innerHTML=`<div id="ptb"><button onclick="doPrint()">طباعة / حفظ PDF</button><button onclick="dlPrint()">تنزيل ملف للطباعة</button><label><input type="checkbox" ${withG?'checked':''} onchange="printPoems(PLAST.ids,this.checked)"> مع الشرح</label><button onclick="closePrint()">إغلاق</button><span class="msg">${ids.length} قصيدة، ${(html.match(/class="pg"/g)||[]).length} صفحة A4، والحواشي في صفحة أبياتها. إن لم تظهر نافذة الطباعة (يمنعها عارض التطبيق أحيانًا) فاضغط «تنزيل ملف للطباعة» ثم افتح الملف في المتصفح، فتظهر نافذة الطباعة فاختر «حفظ PDF» وحجم A4 بلا تصغير.</span></div><div id="pwrap" class="prt">${html}</div>`;
+ el.innerHTML=`<div id="ptb"><button onclick="doPrint()">طباعة / حفظ PDF</button><button onclick="dlPrint()">تنزيل ملف للطباعة</button><label><input type="checkbox" ${withG?'checked':''} onchange="printPoems(PLAST.ids,this.checked)"> مع الشرح</label><label title="لا تُطبع خلفية الصفحة الملونة، توفيرًا للحبر أو للطباعة على ورق ملون"><input type="checkbox" ${WB?'checked':''} onchange="setWB(this.checked)"> خلفية بيضاء</label><button onclick="closePrint()">إغلاق</button><span class="msg">${ids.length} قصيدة، ${(html.match(/class="pg"/g)||[]).length} صفحة A4، والحواشي في صفحة أبياتها. إن لم تظهر نافذة الطباعة (يمنعها عارض التطبيق أحيانًا) فاضغط «تنزيل ملف للطباعة» ثم افتح الملف في المتصفح، فتظهر نافذة الطباعة فاختر «حفظ PDF» وحجم A4 بلا تصغير.</span></div><div id="pwrap" class="prt${WB?' wb':''}">${html}</div>`;
  el.classList.add('show');el.scrollTop=0;fitZoom();
 }
+let WB=false;try{WB=localStorage.getItem('wb')==='1'}catch(e){}
+function setWB(v){WB=v;try{localStorage.setItem('wb',v?'1':'0')}catch(e){}const w=document.getElementById('pwrap');if(w)w.classList.toggle('wb',v)}
 function closePrint(){const el=document.getElementById('print');el.classList.remove('show');el.innerHTML=''}
 function doPrint(){try{window.print()}catch(e){dlPrint()}}
 function dlPrint(){
- const doc='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>قصائد للطباعة</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&family=Reem+Kufi:wght@700&display=swap"><style>body{margin:0;background:#e8e4dc}'+PCSS+'.prt .pg{margin:6mm auto;box-shadow:0 1px 6px #0003}@media print{@page{size:A4;margin:0}body{background:#fff}.prt .pg{margin:0;box-shadow:none;break-after:page;page-break-after:always}.prt .pg:last-child{break-after:auto;page-break-after:auto}}</style></head><body><div class="prt">'+PLAST.html+'</div><script>window.onload=function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(function(){try{print()}catch(e){}},500)})}<\/script></body></html>';
+ const doc='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>قصائد للطباعة</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&family=Reem+Kufi:wght@700&display=swap"><style>body{margin:0;background:#e8e4dc}'+PCSS+'.prt .pg{margin:6mm auto;box-shadow:0 1px 6px #0003}@media print{@page{size:A4;margin:0}body{background:#fff}.prt .pg{margin:0;box-shadow:none;break-after:page;page-break-after:always}.prt .pg:last-child{break-after:auto;page-break-after:auto}}</style></head><body><div class="prt'+(WB?' wb':'')+'">'+PLAST.html+'</div><script>window.onload=function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(function(){try{print()}catch(e){}},500)})}<\/script></body></html>';
  const msg=document.querySelector('#ptb .msg');
  const fb=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([doc],{type:'text/html'}));a.download='qasaid-print.html';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)};
  const dl=window.claude&&window.claude.use?window.claude.use('downloads'):Promise.resolve(null);
@@ -524,6 +544,62 @@ function mineClear(){['mT','mG','mP','mS','mN'].forEach(k=>document.getElementBy
 function closeMine(){document.getElementById('mine').classList.remove('show');if(SEL.id===-1){SEL={id:null,vs:new Set()};updSel()}}
 document.getElementById('mineB').onclick=()=>{document.getElementById('mine').classList.add('show');mineList()};
 mineChip();
+// ---- الجولة التعريفية
+const TOUR={i:0,row:null,opened:false};
+const $=s=>document.querySelector(s);
+function tourRow(){
+ let id=DATA.findIndex(d=>d.bk==='mu'&&d.n===1);let r=document.querySelector(`.row.tx[data-id="${id}"]`);
+ if(!r&&mode==='poets'){setMode('len')}
+ r=r||document.querySelector(`.row.tx[data-id="${id}"]`)||[...document.querySelectorAll('.row.tx')].find(x=>DATA[x.dataset.id].alt)||document.querySelector('.row.tx');
+ return r}
+async function tourOpen(){const r=TOUR.row=TOUR.row||tourRow();if(!r)return null;
+ if(!r.querySelector('.poem')){const d=DATA[r.dataset.id];r.classList.add('open');const P=await poemOf(d);r.insertAdjacentHTML('beforeend',poemHTML(d,P));updPC();TOUR.opened=true}
+ return r}
+const TS=[
+ {h:'أهلًا بك في ديوان العرب',p:'قصائد الجاهليين من أمهات الكتب، مشكولة مشروحة. هذه جولة قصيرة تعرّفك بما في الموقع؛ تنقّل بـ«التالي» و«السابق»، وأنهِها متى شئت.'},
+ {el:'#seg',h:'ترتيب القائمة',p:'رتّب القصائد بطولها، أو أبجديًّا بمطالعها، أو بقوافيها، أو اعرضها مجموعة بحسب شعرائها.'},
+ {el:'.flt',h:'الشاعر والقافية',p:'اقصر القائمة على شاعر بعينه أو قافية بعينها.'},
+ {el:'#chips',h:'الكتب والدواوين',p:'اختر كتابًا لتقصر القائمة عليه. والأزرار ذات الخط المتقطع شعراء «الستة» كلٌّ على حدة.'},
+ {el:'#mineB',h:'✎ قصائدي',p:'الصق قصيدة ليست في الموقع فتُنسَّق وتُطبع بتنسيقه، وتُحفظ في جهازك وحده.'},
+ {el:'#q',h:'البحث',p:'ابحث بكلمة من المطلع أو باسم الشاعر، ولا يلزمك التشكيل.'},
+ {el:()=>tourRow(),pre:async()=>{const r=tourRow();if(r&&r.querySelector('.poem')&&TOUR.opened){closePoem(r.dataset.id);TOUR.opened=false}},h:'القصيدة في القائمة',p:'على اليمين عدد أبياتها، ثم مطلعها، ثم الكتاب ورقمها والشاعر. المس اسم الشاعر لتفتح صفحته وقصائده كلها، والمس المطلع لتفتح القصيدة.'},
+ {el:()=>TOUR.row&&TOUR.row.querySelector('.ptitle')||TOUR.row,pre:async()=>{closeSheet();await tourOpen()},h:'القصيدة مفتوحة',p:'هكذا تُعرض القصيدة مشكولة. وفي رأسها أزرار طباعتها، ومقارنة الروايات إن كانت لها رواية أخرى.'},
+ {el:()=>TOUR.row&&TOUR.row.querySelector('.gw'),pre:async()=>{await tourOpen();closeSheet()},h:'شرح الألفاظ',p:'الكلمة المنقوطة تحتها لها شرح؛ المسها يظهر شرحها ومصدره أسفل الشاشة.'},
+ {el:'#sheet',pre:async()=>{await tourOpen();const g=TOUR.row&&TOUR.row.querySelector('.gw');if(g)g.click()},h:'هذا هو الشرح',p:'ويُذكر تحته الكتاب الذي نُقل منه. والعلامة ※ آخر البيت تفتح حاشية البيت كله.'},
+ {el:()=>TOUR.row&&TOUR.row.querySelector('.v .no'),pre:async()=>{closeSheet();await tourOpen();SEL={id:null,vs:new Set()};updSel()},h:'صورة البيت',p:'المس رقم البيت لتحديده، وحدّد ما شئت من الأبيات، فيظهر شريط في الأسفل.'},
+ {el:'#cardbar',pre:async()=>{await tourOpen();const r=TOUR.row;SEL={id:+r.dataset.id,vs:new Set([0])};updSel()},h:'اصنع صورة',p:'من هذا الشريط تصنع صورة جميلة للأبيات المحددة، فتحفظها أو تشاركها.'},
+ {el:()=>TOUR.row&&(TOUR.row.querySelector('[data-cmp]')||TOUR.row.querySelector('.ph')),pre:async()=>{SEL={id:null,vs:new Set()};updSel();await tourOpen()},h:'مقارنة الروايات',p:'إذا كانت للقصيدة رواية في كتاب آخر رأيت «⇄ له رواية أخرى» في القائمة، وهذا الزر يقابل بينهما: الأبيات الزائدة والناقصة والألفاظ المختلفة.'},
+ {el:()=>{const b=$('#pclose');return b&&getComputedStyle(b).display!=='none'?b:(TOUR.row&&TOUR.row.querySelector('[data-close]'))},pre:async()=>{await tourOpen()},h:'إغلاق القصيدة',p:'القصائد الطويلة يُتاه فيها؛ فهذا الزر يغلق القصيدة المفتوحة من أي موضع منها ويعيدك إلى مكانها في القائمة.'},
+ {el:'#barT',pre:async()=>{if(TOUR.opened&&TOUR.row){closePoem(TOUR.row.dataset.id);TOUR.opened=false}scrollTo({top:0})},h:'تصغير الشريط',p:'الشريط العلوي ثابت معك؛ صغّره بهذا الزر لتتسع القراءة، وأعده متى شئت.'},
+ {el:'#pAll',h:'طباعة المعروض',p:'اطبع القائمة المعروضة كلها أو احفظها PDF، بالشرح أو بدونه.'},
+ {el:'.tools',h:'المظهر والخط',p:'غيّر المظهر (ورق عتيق، ليلي، نهاري)، وكبّر الخط أو صغّره. وزر «؟ جولة» يعيد هذه الجولة متى أردت.'},
+ {h:'ثبّته على جوالك',p:'يعمل الموقع بلا إنترنت بعد أول فتح. في آيفون: من Safari اختر «مشاركة» ثم «إضافة إلى الشاشة الرئيسية». وفي أندرويد: من Chrome اختر «تثبيت التطبيق». قراءة ممتعة!'}
+];
+function tourEl(s){if(!s.el)return null;return typeof s.el==='function'?s.el():$(s.el)}
+function tourPlace(){const s=TS[TOUR.i],el=tourEl(s),H=$('#tHole'),B=$('#tBub'),vw=innerWidth,vh=innerHeight;
+ if(!el||!el.getBoundingClientRect().width){H.style.cssText=`left:${vw/2}px;top:${vh/2}px;width:0;height:0`;B.style.left=((vw-B.offsetWidth)/2)+'px';B.style.top=Math.max(12,(vh-B.offsetHeight)/2)+'px';return}
+ const r=el.getBoundingClientRect(),p=6;const top=Math.max(4,r.top-p),bot=Math.min(vh-4,r.bottom+p);
+ H.style.cssText=`left:${r.left-p}px;top:${top}px;width:${r.width+2*p}px;height:${bot-top}px`;
+ const bh=B.offsetHeight,bw=B.offsetWidth;let y=bot+10;if(y+bh>vh-8)y=top-bh-10;if(y<8)y=Math.min(vh-bh-8,Math.max(8,vh/2-bh/2));
+ let x=r.left+r.width/2-bw/2;x=Math.max(12,Math.min(vw-bw-12,x));B.style.left=x+'px';B.style.top=y+'px'}
+async function tourGo(i){TOUR.i=Math.max(0,Math.min(TS.length-1,i));const s=TS[TOUR.i];
+ if(s.pre)try{await s.pre()}catch(e){}
+ $('#tH').textContent=s.h;$('#tP').textContent=s.p;$('#tC').textContent=ar(TOUR.i+1)+' / '+ar(TS.length);
+ $('#tPrev').style.visibility=TOUR.i?'visible':'hidden';$('#tNext').textContent=TOUR.i==TS.length-1?'تمّ':'التالي';
+ const el=tourEl(s);if(el&&getComputedStyle(el).position!=='fixed'){const r=el.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-180)el.scrollIntoView({block:'center'})}
+ tourPlace();setTimeout(tourPlace,320)}
+function tourStart(){try{localStorage.setItem('tourSeen','1')}catch(e){}$('#tAsk').classList.remove('on');TOUR.row=null;TOUR.opened=false;$('#tour').classList.add('on');tourGo(0)}
+function tourEnd(){$('#tour').classList.remove('on');closeSheet();if(SEL.id!=null&&TOUR.row&&SEL.id==TOUR.row.dataset.id){SEL={id:null,vs:new Set()};updSel()}
+ if(TOUR.opened&&TOUR.row){closePoem(TOUR.row.dataset.id)}TOUR.opened=false;TOUR.row=null}
+$('#tNext').onclick=()=>TOUR.i==TS.length-1?tourEnd():tourGo(TOUR.i+1);
+$('#tPrev').onclick=()=>tourGo(TOUR.i-1);$('#tEnd').onclick=tourEnd;
+$('#tourB').onclick=tourStart;
+$('#tour').addEventListener('click',e=>e.stopPropagation());
+addEventListener('resize',()=>{if($('#tour').classList.contains('on'))tourPlace()});
+addEventListener('scroll',()=>{if($('#tour').classList.contains('on'))tourPlace()},{passive:true});
+addEventListener('keydown',e=>{if(!$('#tour').classList.contains('on'))return;if(e.key==='Escape')tourEnd();else if(e.key==='ArrowLeft')$('#tNext').click();else if(e.key==='ArrowRight'&&TOUR.i)tourGo(TOUR.i-1)});
+$('#tAskY').onclick=tourStart;$('#tAskN').onclick=()=>{try{localStorage.setItem('tourSeen','1')}catch(e){}$('#tAsk').classList.remove('on')};
+setTimeout(()=>{let seen='1';try{seen=localStorage.getItem('tourSeen')}catch(e){}if(!seen&&!location.hash)$('#tAsk').classList.add('on')},1500);
 let VIS=[];
 document.getElementById('pAll').onclick=()=>{
  const ids=VIS.filter(id=>DATA[id].t);
