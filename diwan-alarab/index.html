@@ -19,6 +19,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-th=light]){--bg:#1b1813;--card:#24201a;--ink:#eee6d6;--mute:#a59a86;--line:#3a3328;--acc:#e0a36f;--chip:#2f2a21;--hl:rgba(224,163,111,.14);--hlb:rgba(224,163,111,.5)}}
 :root[data-th=dark]{--bg:#1b1813;--card:#24201a;--ink:#eee6d6;--mute:#a59a86;--line:#3a3328;--acc:#e0a36f;--chip:#2f2a21;--hl:rgba(224,163,111,.14);--hlb:rgba(224,163,111,.5)}
 :root[data-th=sepia]{--bg:#efe2c4;--card:#f8edd3;--ink:#3a2a14;--mute:#7d6640;--line:#dcc79e;--acc:#8a3b12;--chip:#e7d5ad}
+:root[data-th=paper]{--bg:#f3ead6;--card:#fbf6ea;--ink:#2b2418;--mute:#7a6f5c;--line:#e2d4b6;--acc:#7b3f1d;--chip:#efe4cb;--hl:rgba(196,140,60,.16);--hlb:rgba(150,95,30,.45)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic",serif;line-height:1.7}
 header{padding:20px 16px 8px;max-width:820px;margin:auto}
@@ -347,8 +348,8 @@ function closeSheet(){document.getElementById('sheet').classList.remove('on')}
 
 
 // ---- look & feel
-const TH=['','sepia','dark','light'],THN={'':'تلقائي','sepia':'ورق عتيق','dark':'ليلي','light':'نهاري'};
-let th='';try{th=localStorage.getItem('th')||''}catch(e){}
+const TH=['paper','sepia','dark','light',''],THN={'paper':'ورق الطباعة','':'تلقائي','sepia':'ورق عتيق','dark':'ليلي','light':'نهاري'};
+let th='paper';try{const s=localStorage.getItem('th');if(s!==null)th=s}catch(e){}
 function applyTh(){if(th)document.documentElement.dataset.th=th;else delete document.documentElement.dataset.th;document.getElementById('thB').title='المظهر: '+THN[th]}
 applyTh();document.getElementById('thB').onclick=()=>{th=TH[(TH.indexOf(th)+1)%TH.length];try{localStorage.setItem('th',th)}catch(e){}applyTh();toast('المظهر: '+THN[th])};
 let fs=1;try{fs=+localStorage.getItem('fs')||1}catch(e){}
@@ -572,7 +573,7 @@ const TS=[
  {el:()=>{const b=$('#pclose');return b&&getComputedStyle(b).display!=='none'?b:(TOUR.row&&TOUR.row.querySelector('[data-close]'))},pre:async()=>{await tourOpen()},h:'إغلاق القصيدة',p:'القصائد الطويلة يُتاه فيها؛ فهذا الزر يغلق القصيدة المفتوحة من أي موضع منها ويعيدك إلى مكانها في القائمة.'},
  {el:'#barT',pre:async()=>{if(TOUR.opened&&TOUR.row){closePoem(TOUR.row.dataset.id);TOUR.opened=false}scrollTo({top:0})},h:'تصغير الشريط',p:'الشريط العلوي ثابت معك؛ صغّره بهذا الزر لتتسع القراءة، وأعده متى شئت.'},
  {el:'#pAll',h:'طباعة المعروض',p:'اطبع القائمة المعروضة كلها أو احفظها PDF، بالشرح أو بدونه.'},
- {el:'.tools',h:'المظهر والخط',p:'غيّر المظهر (ورق عتيق، ليلي، نهاري)، وكبّر الخط أو صغّره. وزر «؟ جولة» يعيد هذه الجولة متى أردت.'},
+ {el:'.tools',h:'المظهر والخط',p:'غيّر المظهر (ورق الطباعة، ورق عتيق، ليلي، نهاري، تلقائي)، وكبّر الخط أو صغّره. وزر «؟ جولة» يعيد هذه الجولة متى أردت.'},
  {h:'ثبّته على جوالك',p:'يعمل الموقع بلا إنترنت بعد أول فتح. في آيفون: من Safari اختر «مشاركة» ثم «إضافة إلى الشاشة الرئيسية». وفي أندرويد: من Chrome اختر «تثبيت التطبيق». قراءة ممتعة!'}
 ];
 function tourEl(s){if(!s.el)return null;return typeof s.el==='function'?s.el():$(s.el)}
