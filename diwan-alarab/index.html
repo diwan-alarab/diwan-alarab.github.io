@@ -213,6 +213,8 @@ body.cb #pclose,body.cb #top{bottom:70px}
 #print .pg{margin:0;box-shadow:none;break-after:page;page-break-after:always}
  #print .pg:last-child{break-after:auto;page-break-after:auto}
 }
+#ft{max-width:var(--mw,1000px);margin:24px auto 40px;padding:0 12px}#ft .fbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}#ft .fbar button{font:inherit;font-size:.9rem;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:6px 14px;cursor:pointer}#ft .fbar button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}#ft .fpanel{margin-top:12px}#rep{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}#rep label{display:block;font-size:.85rem;color:var(--mute);margin:8px 0 3px}#rep input,#rep select,#rep textarea{width:100%;box-sizing:border-box;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:6px 8px}#rep textarea{min-height:70px}#rep .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#rep .acts{margin-top:10px;display:flex;gap:8px}#rep .acts button{font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer;background:var(--chip);color:var(--ink)}#rep .acts .pri{background:var(--acc);color:var(--bg);border-color:var(--acc)}#rep .rh{font-size:.85rem;color:var(--mute);margin:4px 0}[hidden]{display:none!important}
+@media print{#ft{display:none}}
 </style>
 </head>
 <body>
@@ -229,7 +231,15 @@ body.cb #pclose,body.cb #top{bottom:70px}
 <div class="stat"><span id="stat"></span><span><button id="pAll" title="طباعة القائمة المعروضة أو حفظها PDF">طباعة المعروض</button><button id="barT">▴ تصغير</button></span></div>
 </div>
 <main id="list"></main>
-<div class="note" id="note"></div>
+<footer id="ft"><div class="fbar"><button data-ft="note">📚 مصادر الموقع ومنهجه</button><button data-ft="rep">⚑ الإبلاغ عن خطأ</button></div>
+<div class="note fpanel" id="note" hidden></div>
+<div class="fpanel" id="rep" hidden><p class="rh">وجدت خطأً في نص أو شكل أو شرح؟ اكتبه هنا، ويُفتح بريدك برسالة جاهزة.</p>
+<label>القصيدة (المطلع أو الكتاب ورقمها)</label><input type="text" id="rP">
+<div class="two"><div><label>رقم البيت</label><input type="text" id="rV"></div><div><label>نوع الخطأ</label><select id="rK"><option>خطأ في النص</option><option>خطأ في الشكل</option><option>خطأ في الشرح</option><option>خطأ في الترتيب أو العدد</option><option>غير ذلك</option></select></div></div>
+<label>الخطأ كما في الموقع</label><input type="text" id="rW">
+<label>الصواب (ومصدره إن أمكن)</label><textarea id="rR"></textarea>
+<div class="acts"><button class="pri" id="rSend">إرسال البلاغ</button><button id="rCopy">نسخ النص</button></div><p class="rh" id="rMsg"></p></div>
+</footer>
 <div id="sheet"><button class="x" onclick="closeSheet()">×</button><div class="w" id="sw"></div><div class="t" id="st"></div><div class="s" id="ss"></div></div>
 <div id="mine"><div class="mw"><div class="mh"><b>✎ قصائدي</b><button onclick="closeMine()">إغلاق</button></div>
 <div class="hint">هنا تطبع قصيدة ليست في الموقع بتنسيقه، وتحفظها في جهازك. الصق القصيدة كما هي: بين الشطرين مسافة طويلة أو نجوم أو نقاط أو «...»، أو كل شطر في سطر. ويُحذف ما قبل البيت من أرقام. وتُحفظ قصائدك في جهازك وحده، ولا تظهر في قائمة الموقع.</div>
@@ -273,6 +283,12 @@ document.getElementById('q').oninput=render;
 const nTx=DATA.filter(d=>d.t).length;
 document.getElementById('sub').textContent=ar(DATA.length)+' قصيدة من '+ar(books.length)+' كتب'+(nTx<DATA.length?'، بنصوصها الكاملة منها '+ar(nTx):'، كلها بنصوصها الكاملة مشكولةً')+(PENDING.length?' — قيد الإضافة: '+PENDING.join('، '):'');
 document.getElementById('note').innerHTML=NOTES;
+const REPORT_TO='';if(!REPORT_TO){document.getElementById('rSend').hidden=true;document.querySelector('#rep .rh').textContent='وجدت خطأً في نص أو شكل أو شرح؟ اكتبه هنا ثم انسخه وأرسله إلينا.'}
+document.querySelectorAll('#ft [data-ft]').forEach(b=>b.onclick=()=>{const id=b.dataset.ft,p=document.getElementById(id),open=p.hidden;document.querySelectorAll('#ft .fpanel').forEach(x=>x.hidden=true);document.querySelectorAll('#ft [data-ft]').forEach(x=>x.classList.remove('on'));if(open){p.hidden=false;b.classList.add('on');if(id==='rep'){const o=document.querySelector('.poem .pi');const rp=document.getElementById('rP');if(o&&!rp.value)rp.value=o.textContent.replace(/\s+/g,' ').trim()}p.scrollIntoView({behavior:'smooth',block:'start'})}});
+function repText(){const g=id=>document.getElementById(id).value.trim();return 'القصيدة: '+g('rP')+'\nالبيت: '+g('rV')+'\nنوع الخطأ: '+g('rK')+'\nالخطأ: '+g('rW')+'\nالصواب: '+g('rR')+'\n\n(من موقع ديوان العرب)'}
+document.getElementById('rSend').onclick=()=>{if(!document.getElementById('rW').value.trim()&&!document.getElementById('rR').value.trim()){document.getElementById('rMsg').textContent='اكتب الخطأ أو الصواب أولًا.';return}location.href='mailto:'+REPORT_TO+'?subject='+encodeURIComponent('بلاغ خطأ في ديوان العرب')+'&body='+encodeURIComponent(repText());document.getElementById('rMsg').textContent='فُتح بريدك برسالة جاهزة؛ إن لم يُفتح فانسخ النص وأرسله إلى '+REPORT_TO}
+document.getElementById('rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(repText());document.getElementById('rMsg').textContent='نُسخ النص.'}catch(e){document.getElementById('rMsg').textContent='تعذر النسخ.'}};
+
 const ORD='ءابتثجحخدذرزسشصضطظعغفقكلمنهويى';
 const NAME={'ء':'الهمزة','ا':'الألف','ب':'الباء','ت':'التاء','ث':'الثاء','ج':'الجيم','ح':'الحاء','خ':'الخاء','د':'الدال','ذ':'الذال','ر':'الراء','ز':'الزاي','س':'السين','ش':'الشين','ص':'الصاد','ض':'الضاد','ط':'الطاء','ظ':'الظاء','ع':'العين','غ':'الغين','ف':'الفاء','ق':'القاف','ك':'الكاف','ل':'اللام','م':'الميم','ن':'النون','ه':'الهاء','و':'الواو','ي':'الياء','ى':'الألف المقصورة'};
 const key=s=>s.replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ة/g,'ه').replace(/[^ء-ي ]/g,'').trim();
