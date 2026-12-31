@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://diwan-alarab.github.io/diwan-alarab/sitemap.xml
