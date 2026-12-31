@@ -51,6 +51,14 @@ main{max-width:820px;margin:auto;padding:8px 16px 40px}
 .seg button.on{background:var(--acc);color:var(--bg)}
 .grp{font-family:Amiri,serif;font-weight:700;color:var(--acc);font-size:1.15rem;padding:14px 0 2px;border-bottom:2px solid var(--acc)}
 .grp small{font-family:"Noto Naskh Arabic",serif;font-weight:400;color:var(--mute);font-size:.78rem;margin-inline-start:8px}
+.vhit{font-family:Amiri,serif;font-size:calc(1.02rem*var(--fs));line-height:1.9;cursor:pointer;padding:1px 8px;margin-top:3px;border-inline-start:2px solid var(--acc);border-radius:4px}
+.vhit:hover{background:rgba(196,140,60,.08)}
+.vhit .vno{color:var(--acc);font-size:.78em;margin-inline-end:.6em}
+.vhit .vs{color:var(--mute);margin:0 .5em}
+.vhit mark,.v mark{background:rgba(196,140,60,.3);color:inherit;border-radius:3px;padding:0 1px}
+.vmore{color:var(--mute);font-size:.8rem;padding:2px 10px}
+.vload{color:var(--mute);text-align:center;padding:18px 0}
+#vMore{display:block;margin:16px auto}
 .poem{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 12px 8px;margin-top:6px}
 .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mute);font-size:.82rem;margin-bottom:6px}
 .ph button{font:inherit;font-size:.8rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:2px 10px;cursor:pointer;white-space:nowrap}
@@ -227,7 +235,7 @@ body.cb #pclose,body.cb #top{bottom:70px}
 <div class="seg" id="seg"><button data-s="len">الطول</button><button data-s="abc">الأبجدي</button><button data-s="raw">القوافي</button><button data-s="poets">الشعراء</button></div>
 <div class="flt"><select id="fP"></select><select id="fQ"></select></div>
 <div class="chips" id="chips"></div>
-<input id="q" placeholder="ابحث في المطالع أو الشعراء…" autocomplete="off">
+<input id="q" placeholder="ابحث في الأبيات أو الشعراء…" autocomplete="off">
 <div class="stat"><span id="stat"></span><span><button id="pAll" title="طباعة القائمة المعروضة أو حفظها PDF">طباعة المعروض</button><button id="barT">▴ تصغير</button></span></div>
 </div>
 <main id="list"></main>
@@ -279,7 +287,7 @@ function inChip(d){if(cur==='الكل')return true;
  else if(d.b===cur)return true;
  return !!viaOf(d)}
 const norm=s=>s.replace(/[ً-ْٰ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
-document.getElementById('q').oninput=render;
+document.getElementById('q').oninput=()=>{vMax=40;render()};
 const nTx=DATA.filter(d=>d.t).length;
 document.getElementById('sub').textContent=ar(DATA.length)+' قصيدة من '+ar(books.length)+' كتب'+(nTx<DATA.length?'، بنصوصها الكاملة منها '+ar(nTx):'، كلها بنصوصها الكاملة مشكولةً')+(PENDING.length?' — قيد الإضافة: '+PENDING.join('، '):'');
 document.getElementById('note').innerHTML=NOTES;
@@ -356,7 +364,7 @@ document.addEventListener('click',async e=>{
  const m=e.target.closest('.row.tx .m');
  if(m){const row=m.closest('.row');const d=DATA[row.dataset.id];
   const ex=row.querySelector('.poem');if(ex){ex.remove();row.classList.remove('open');updPC();return}
-  row.classList.add('open');const P=await poemOf(d);row.insertAdjacentHTML('beforeend',poemHTML(d,P));updPC();return}
+  dropOthers(row);row.classList.add('open');const P=await poemOf(d);row.insertAdjacentHTML('beforeend',poemHTML(d,P));updPC();return}
  if(!e.target.closest('#sheet'))closeSheet();
 });
 function openSheet(w,t,d,sr){document.getElementById('sw').textContent=w;document.getElementById('st').textContent=t;document.getElementById('ss').textContent='— '+(sr||(SRC[d.bk]||{}).s||d.b);document.getElementById('sheet').classList.add('on')}
@@ -415,7 +423,7 @@ document.getElementById('cvShare').onclick=async()=>{try{await navigator.share({
 document.getElementById('cvDl').onclick=async()=>{const fb=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(CARD);a.download='bayt.png';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),3000)};
  try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;if(!dl){fb();return}await dl.save({filename:'bayt.png',data:CARD})}catch(e){if(!(e&&e.code==='declined'))fb()}};
 
-function closePoem(id){const row=document.querySelector(`.row[data-id="${id}"]`);if(!row)return;const p=row.querySelector('.poem');if(p)p.remove();row.classList.remove('open');
+function closePoem(id){const row=document.querySelector(`.row.open[data-id="${id}"]`)||document.querySelector(`.row[data-id="${id}"]`);if(!row)return;const p=row.querySelector('.poem');if(p)p.remove();row.classList.remove('open');
  if(SEL.id==id){SEL={id:null,vs:new Set()};updSel()}
  const y=row.getBoundingClientRect().top+scrollY-(barEl.offsetHeight+6);if(row.getBoundingClientRect().top<0)scrollTo({top:y});updPC()}
 const pcB=document.getElementById('pclose');let pcId=null;
@@ -578,7 +586,7 @@ const TS=[
  {el:'.flt',h:'الشاعر والقافية',p:'اقصر القائمة على شاعر بعينه أو قافية بعينها.'},
  {el:'#chips',h:'الكتب والدواوين',p:'اختر كتابًا لتقصر القائمة عليه. والأزرار ذات الخط المتقطع شعراء «الستة» كلٌّ على حدة.'},
  {el:'#mineB',h:'✎ قصائدي',p:'الصق قصيدة ليست في الموقع فتُنسَّق وتُطبع بتنسيقه، وتُحفظ في جهازك وحده.'},
- {el:'#q',h:'البحث',p:'ابحث بكلمة من المطلع أو باسم الشاعر، ولا يلزمك التشكيل.'},
+ {el:'#q',h:'البحث',p:'ابحث بكلمة أو عبارة من أي بيت أو باسم الشاعر، ولا يلزمك التشكيل. تظهر المطالع الموافقة أولًا، ثم الأبيات الموافقة من أثناء القصائد.'},
  {el:()=>tourRow(),pre:async()=>{const r=tourRow();if(r&&r.querySelector('.poem')&&TOUR.opened){closePoem(r.dataset.id);TOUR.opened=false}},h:'القصيدة في القائمة',p:'على اليمين عدد أبياتها، ثم مطلعها، ثم الكتاب ورقمها والشاعر. المس اسم الشاعر لتفتح صفحته وقصائده كلها، والمس المطلع لتفتح القصيدة.'},
  {el:()=>TOUR.row&&TOUR.row.querySelector('.ptitle')||TOUR.row,pre:async()=>{closeSheet();await tourOpen()},h:'القصيدة مفتوحة',p:'هكذا تُعرض القصيدة مشكولة. وفي رأسها أزرار طباعتها، ومقارنة الروايات إن كانت لها رواية أخرى.'},
  {el:()=>TOUR.row&&TOUR.row.querySelector('.gw'),pre:async()=>{await tourOpen();closeSheet()},h:'شرح الألفاظ',p:'الكلمة المنقوطة تحتها لها شرح؛ المسها يظهر شرحها ومصدره أسفل الشاشة.'},
@@ -629,13 +637,46 @@ function row(d,i){
  if(via){return `<div class="row${d.t?' tx':''}" data-id="${d.id}"><div class="rk"><span class="cnt">${d.a?'<span class="ap">≈</span>':''}${ar(d.c)}</span>بيتًا</div><div><div class="m">${d.m.split(' ... ').map(h=>'<span class="h">'+h+'</span>').join(' &nbsp;&nbsp; ')}</div><div class="meta">${ar(i+1)}. ${chipName(cur)} — ${via[1]} — <span class="pl" data-p="${d.pc}">${d.p}</span>${d.alt?'<span class="alt">⇄ له رواية أخرى</span>':''}${d.ns?'<span class="alt ns">منسوبة</span>':''}</div><div class="via">${SHORT[d.b]||d.b} — ${ref}</div></div></div>`}
  return `<div class="row${d.t?' tx':''}" data-id="${d.id}"><div class="rk"><span class="cnt">${d.a?'<span class="ap">≈</span>':''}${ar(d.c)}</span>بيتًا</div><div><div class="m">${d.m.split(' ... ').map(h=>'<span class="h">'+h+'</span>').join(' &nbsp;&nbsp; ')}</div><div class="meta">${ar(i+1)}. ${d.b} — ${ref} — <span class="pl" data-p="${d.pc}">${d.p}</span>${d.alt?'<span class="alt">⇄ له رواية أخرى</span>':''}${d.ns?'<span class="alt ns">منسوبة</span>':''}</div></div></div>`;
 }
+// ---- البحث في أثناء القصائد
+const nz=s=>s.replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+let SX=null,SXL=null,vMax=40;
+function loadSX(){if(SXL)return;SXL=fetch('sx.json').then(r=>r.json()).then(j=>{SX={};for(const k in j)SX[k]=j[k].map(v=>[v,nz(v)]);render()}).catch(()=>{SXL=null;const e=document.querySelector('.vload');if(e)e.textContent='تعذّر تحميل نصوص الأبيات للبحث.'})}
+function mark(v,q){let n='',ix=[];for(let i=0;i<v.length;i++){const c=nz(v[i]);if(c){n+=c;ix.push(i)}}
+ let o='',last=0,p=0,j;while(q&&(j=n.indexOf(q,p))>-1){const a=ix[j];let e=ix[j+q.length-1]+1;while(e<v.length&&/[ً-ْٰـ]/.test(v[e]))e++;o+=esc(v.slice(last,a))+'<mark>'+esc(v.slice(a,e))+'</mark>';last=e;p=j+q.length}
+ return (o+esc(v.slice(last))).replace(' ... ','<span class="vs">✦</span>')}
+function dropOthers(row){document.querySelectorAll(`.row.open[data-id="${row.dataset.id}"]`).forEach(r=>{if(r===row)return;const p=r.querySelector('.poem');if(p)p.remove();r.classList.remove('open')})}
+function vHits(rows){
+ const q=nz(document.getElementById('q').value.trim().replace(/\s+/g,' '));
+ if(q.replace(/\s/g,'').length<2)return '';
+ if(!SX){loadSX();return '<div class="grp">في أثناء القصائد</div><div class="vload">جارٍ البحث في الأبيات…</div>'}
+ const inR=new Set(rows.map(d=>d.id)),seen=new Set(),res=[];let nv=0;
+ DATA.forEach(d=>{if(!d.t||!inChip(d)||(fP&&d.pc!==fP)||(fQ&&d.q!==fQ))return;const k=d.bk+'/'+(d.tk||d.n);if(seen.has(k))return;const V=SX[k];if(!V)return;
+  const h=[];V.forEach((x,vi)=>{if(vi===0&&inR.has(d.id))return;if(x[1].includes(q))h.push(vi)});if(h.length){seen.add(k);res.push([d,h,V]);nv+=h.length}});
+ if(!res.length)return rows.length?'':'<div class="vload">لا نتيجة في المطالع ولا في الأبيات.</div>';
+ res.sort((a,b)=>b[1].length-a[1].length||b[0].c-a[0].c);
+ let h=`<div class="grp">في أثناء القصائد<small>${ar(nv)} ${nv>2&&nv<11?'أبيات':'بيتًا'} في ${ar(res.length)} ${res.length>2&&res.length<11?'قصائد':'قصيدة'}</small></div>`;
+ res.slice(0,vMax).forEach(([d,hs,V])=>{
+  h+=`<div class="row tx vrow" data-id="${d.id}"><div class="rk"><span class="cnt">${d.a?'<span class="ap">≈</span>':''}${ar(d.c)}</span>بيتًا</div><div><div class="m">${d.m.split(' ... ').map(x=>'<span class="h">'+x+'</span>').join(' &nbsp;&nbsp; ')}</div><div class="meta">${d.b} — ${ar(d.r?'تسلسل '+d.n:'رقم '+d.n)} — <span class="pl" data-p="${d.pc}">${d.p}</span>${d.ns?'<span class="alt ns">منسوبة</span>':''}</div>`
+   +hs.slice(0,6).map(vi=>`<div class="vhit" data-vi="${vi}"><span class="vno">${ar(vi+1)}</span>${mark(V[vi][0],q)}</div>`).join('')
+   +(hs.length>6?`<div class="vmore">وفيها ${ar(hs.length-6)} غيرها؛ افتح القصيدة لتراها</div>`:'')+'</div></div>'});
+ if(res.length>vMax)h+=`<button id="vMore">عرض المزيد (${ar(res.length-vMax)} ${res.length-vMax>2&&res.length-vMax<11?'قصائد':'قصيدة'})</button>`;
+ return h}
+document.addEventListener('click',async e=>{
+ if(e.target.id==='vMore'){vMax+=40;render();return}
+ const t=e.target.closest('.vhit');if(!t)return;
+ const row=t.closest('.row'),d=DATA[row.dataset.id],q=nz(document.getElementById('q').value.trim().replace(/\s+/g,' '));
+ if(!row.querySelector('.poem')){dropOthers(row);row.classList.add('open');const P=await poemOf(d);row.insertAdjacentHTML('beforeend',poemHTML(d,P));updPC()}
+ const v=row.querySelector(`.poem .v[data-vi="${t.dataset.vi}"]`);if(!v)return;
+ document.querySelectorAll('.v.cur').forEach(x=>x.classList.remove('cur'));v.classList.add('cur');
+ v.scrollIntoView({behavior:'smooth',block:'center'});
+});
 function render(){
  const q=norm(document.getElementById('q').value.trim());
  let rows=DATA.filter(d=>inChip(d)&&(!fP||d.pc===fP)&&(!fQ||d.q===fQ)&&(!q||norm(d.m+' '+d.p).includes(q)));
  const L=document.getElementById('list');
  let html=fP?poetCard(fP):'';
  if(mode==='poets'){
-  html+=poetsIndex(rows,q);VIS=rows.map(d=>d.id);L.innerHTML=html;
+  html+=poetsIndex(rows,q)+vHits(rows);VIS=rows.map(d=>d.id);L.innerHTML=html;
   document.getElementById('stat').textContent=new Set(rows.map(d=>d.pc)).size+' شاعرًا • '+rows.length+' قصيدة';return
  }
  if(mode==='len'){
@@ -649,7 +690,7 @@ function render(){
   rows.forEach((d,i)=>{const k=g(d);if(k!==last){last=k;html+=`<div class="grp">${mode==='raw'?'قافية ':'حرف '}${NAME[k]||k}<small>${cnt[k]} قصيدة</small></div>`}html+=row(d,i)});
  }
  VIS=rows.map(d=>d.id);
- L.innerHTML=html;
+ L.innerHTML=html+vHits(rows);
  document.getElementById('stat').textContent=ar(rows.length)+' قصيدة • مجموع الأبيات '+ar(rows.reduce((s,d)=>s+d.c,0));
 }
 setMode(mode);
